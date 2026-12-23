@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>نظرات | BLAZESHA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='comments.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>BLAZESHA</h1>
+        <p>نظرات و پیشنهادات</p>
+    </header>
+
+    <main>
+
+        <section class="comment-box">
+
+            <h2>نظرت چیه؟</h2>
+
+            <p>خوشحال می‌شیم نظرت رو درباره سایت بدونیم.</p>
+
+            <form method="POST" action="/comments">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="نام شما"
+                    maxlength="50"
+                    required
+                >
+
+                <textarea
+                    name="comment"
+                    placeholder="نظر یا پیشنهاد خودت رو بنویس..."
+                    maxlength="1000"
+                    required
+                ></textarea>
+
+                <button type="submit">ارسال نظر</button>
+
+            </form>
+
+        </section>
+
+        <section class="comments-list">
+
+            <h2>نظرات کاربران</h2>
+
+            {% if comments %}
+
+                {% for item in comments %}
+
+                    <div class="comment-card">
+                        <h3>{{ item[0] }}</h3>
+                        <p>{{ item[1] }}</p>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>هنوز نظری ثبت نشده است.</p>
+
+            {% endif %}
+
+        </section>
+
+        <a href="/" class="back-button">
+            بازگشت به صفحه اصلی
+        </a>
+
+    </main>
+
+    <footer>
+        <p>© BLAZESHA - All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
